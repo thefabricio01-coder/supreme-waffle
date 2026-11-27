@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#120d22">
+  <title>Entrar no SparklyPower</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #100b1d;
+      --panel: rgba(31, 22, 49, .88);
+      --line: rgba(211, 184, 255, .18);
+      --text: #f7f1ff;
+      --muted: #b9abc9;
+      --purple: #a879ff;
+      --pink: #ff83c8;
+      --green: #8ce6b0;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; padding: 32px 18px;
+      display: grid; place-items: center;
+      font-family: system-ui, -apple-system, Segoe UI, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(ellipse at 15% 10%, rgba(137, 81, 220, .25), transparent 38%),
+        radial-gradient(ellipse at 90% 85%, rgba(255, 105, 190, .13), transparent 35%),
+        var(--bg);
+    }
+    .wrap { width: min(100%, 680px); }
+    .top { text-align: center; margin-bottom: 25px; }
+    .mark {
+      display: inline-grid; place-items: center; width: 76px; height: 76px;
+      border-radius: 24px; margin-bottom: 13px; font-size: 35px;
+      background: linear-gradient(145deg, #a879ff, #e77cc6);
+      box-shadow: 0 12px 45px rgba(168, 121, 255, .28);
+    }
+    h1 { margin: 0; font-size: clamp(2rem, 7vw, 3rem); letter-spacing: -.04em; }
+    .subtitle { margin: 9px 0 0; color: var(--muted); }
+    .panel {
+      padding: clamp(20px, 5vw, 32px); border: 1px solid var(--line);
+      border-radius: 24px; background: var(--panel);
+      box-shadow: 0 24px 80px rgba(0,0,0,.28); backdrop-filter: blur(12px);
+    }
+    .section + .section { border-top: 1px solid var(--line); margin-top: 25px; padding-top: 25px; }
+    .section-head { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; }
+    .icon {
+      width: 42px; height: 42px; display: grid; place-items: center;
+      border-radius: 13px; background: rgba(168,121,255,.15); font-size: 21px;
+    }
+    h2 { margin: 0; font-size: 1.2rem; }
+    .desc { margin: 0 0 16px 54px; color: var(--muted); font-size: .94rem; line-height: 1.5; }
+    .address {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 13px 14px; border: 1px solid var(--line); border-radius: 13px;
+      background: rgba(8, 5, 15, .45); margin: 13px 0;
+    }
+    code { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; overflow-wrap: anywhere; }
+    button, .primary {
+      border: 0; border-radius: 12px; padding: 13px 17px; font: inherit;
+      font-weight: 700; cursor: pointer; text-decoration: none;
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      transition: transform .15s ease, filter .15s ease;
+    }
+    button:hover, .primary:hover { transform: translateY(-1px); filter: brightness(1.08); }
+    button:focus-visible, a:focus-visible { outline: 3px solid white; outline-offset: 3px; }
+    .primary { width: 100%; color: #170d25; background: linear-gradient(100deg, #c19aff, #ff9bd4); }
+    .secondary { color: var(--text); background: rgba(168,121,255,.17); border: 1px solid var(--line); }
+    .address button { flex: 0 0 auto; padding: 9px 12px; font-size: .88rem; }
+    .note { color: var(--muted); font-size: .84rem; line-height: 1.5; margin: 12px 0 0; }
+    .steps { color: var(--muted); line-height: 1.7; padding-left: 21px; margin-bottom: 0; }
+    .tag { color: var(--green); font-size: .78rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+    footer { text-align: center; color: #8f829f; font-size: .8rem; margin-top: 18px; }
+    #toast { min-height: 1.3em; text-align: center; color: var(--green); font-size: .88rem; margin-top: 12px; }
+    @media (max-width: 440px) {
+      .address { align-items: stretch; flex-direction: column; }
+      .address button { width: 100%; }
+      .desc { margin-left: 0; }
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header class="top">
+      <div class="mark" aria-hidden="true">✦</div>
+      <h1>SparklyPower</h1>
+      <p class="subtitle">Sua próxima aventura começa aqui.</p>
+    </header>
+
+    <div class="panel">
+      <section class="section">
+        <div class="section-head">
+          <div class="icon" aria-hidden="true">📱</div>
+          <div><div class="tag">Bedrock Edition</div><h2>Jogar pelo celular</h2></div>
+        </div>
+        <p class="desc">Toque no botão para tentar abrir o Minecraft e adicionar o servidor à sua lista.</p>
+        <a class="primary" id="bedrock-link"
+           href="minecraft://?addExternalServer=SparklyPower%7Cmc.sparklypower.net:19132">
+          ＋ Adicionar ao Minecraft
+        </a>
+        <div class="address">
+          <code>mc.sparklypower.net:19132</code>
+          <button class="secondary" data-copy="mc.sparklypower.net:19132">Copiar endereço</button>
+        </div>
+        <p class="note">Usa a porta Bedrock padrão (19132). Se o servidor informar outra porta, atualize este valor.</p>
+      </section>
+
+      <section class="section">
+        <div class="section-head">
+          <div class="icon" aria-hidden="true">🖥️</div>
+          <div><div class="tag">Java Edition · PC</div><h2>Adicionar manualmente</h2></div>
+        </div>
+        <p class="desc">O Minecraft Java não oferece um link oficial para adicionar servidores automaticamente. Copie o endereço e cole no jogo.</p>
+        <div class="address">
+          <code>mc.sparklypower.net</code>
+          <button class="secondary" data-copy="mc.sparklypower.net">Copiar IP</button>
+        </div>
+        <ol class="steps">
+          <li>Abra <strong>Multiplayer</strong> (Multijogador).</li>
+          <li>Clique em <strong>Add Server</strong> (Adicionar servidor).</li>
+          <li>Nome: <strong>SparklyPower</strong>.</li>
+          <li>Endereço: <strong>mc.sparklypower.net</strong>.</li>
+          <li>Salve e entre no servidor.</li>
+        </ol>
+        <p class="note">Compatibilidade informada: Java Edition 1.21.9 ou superior. Porta padrão: 25565.</p>
+      </section>
+      <div id="toast" role="status" aria-live="polite"></div>
+    </div>
+    <footer>Servidor Minecraft · SparklyPower</footer>
+  </main>
+  <script>
+    const toast = document.getElementById('toast');
+    async function copyText(value) {
+      try {
+        await navigator.clipboard.writeText(value);
+        toast.textContent = 'Copiado para a área de transferência!';
+      } catch {
+        const field = document.createElement('textarea');
+        field.value = value;
+        field.style.position = 'fixed';
+        field.style.opacity = '0';
+        document.body.appendChild(field);
+        field.select();
+        const ok = document.execCommand('copy');
+        field.remove();
+        toast.textContent = ok ? 'Copiado para a área de transferência!' : 'Não foi possível copiar automaticamente.';
+      }
+    }
+    document.querySelectorAll('[data-copy]').forEach(button => {
+      button.addEventListener('click', () => copyText(button.dataset.copy));
+    });
+  </script>
+</body>
+</html>
